@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmDirect - Farmer to Consumer Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage">
+        <header class="topbar">
+            <div class="brand">Farm<span>Direct</span></div>
+            <p>Fresh from farms. Direct to your home.</p>
+        </header>
+
+        <main class="login-layout">
+            <div class="login-intro">
+                <p class="eyebrow">FARMER TO CONSUMER MARKETPLACE</p>
+                <h1>Fresh products.<br>Fair prices.</h1>
+                <p>
+                    Buy directly from farmers, reduce middlemen
+                    and help prevent food waste.
+                </p>
+                <div class="intro-points">
+                    <span>✓ Direct farmer connection</span>
+                    <span>✓ Fresh farm products</span>
+                    <span>✓ Less food wastage</span>
+                </div>
+            </div>
+
+            <form id="loginForm" class="login-card">
+                <h2>Welcome to FarmDirect</h2>
+                <p class="muted">Sign in to continue</p>
+
+                <label for="role">Login as</label>
+                <select id="role" required>
+                    <option value="consumer">Consumer</option>
+                    <option value="farmer">Farmer</option>
+                </select>
+
+                <label for="email">Email address</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       placeholder="Enter your password" required>
+
+                <button type="submit" class="primary-btn">Sign In</button>
+                <p id="loginMessage" class="message"></p>
+
+                <div class="demo-info">
+                    <strong>Demo login details</strong>
+                    <p>Farmer: farmer@farmdirect.com</p>
+                    <p>Password: farmer123</p>
+                    <hr>
+                    <p>Consumer: consumer@farmdirect.com</p>
+                    <p>Password: consumer123</p>
+                </div>
+            </form>
+        </main>
+    </section>
+
+
+    <!-- MAIN APPLICATION -->
+    <section id="appPage" class="hidden">
+
+        <header class="app-header">
+            <div class="brand">Farm<span>Direct</span></div>
+
+            <div class="search-box">
+                <input type="search" id="searchInput"
+                       placeholder="Search vegetables, fruits and more...">
+                <button id="searchButton">Search</button>
+            </div>
+
+            <div class="header-user">
+                <span id="welcomeText"></span>
+                <button id="logoutButton" class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-view="marketView">
+                Marketplace
+            </button>
+            <button class="nav-btn" data-view="farmerView" id="farmerNav">
+                Farmer Dashboard
+            </button>
+            <button class="nav-btn" data-view="ordersView">
+                My Orders
+            </button>
+        </nav>
+
+        <main class="page-content">
+
+            <!-- MARKETPLACE -->
+            <section id="marketView" class="view">
+                <div class="market-banner">
+                    <div>
+                        <p class="eyebrow">FARM FRESH MARKETPLACE</p>
+                        <h1>Good food. Better connections.</h1>
+                        <p>Purchase fresh products directly from farmers.</p>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore Products</h2>
+                        <p class="muted">Fresh products listed by farmers</p>
+                    </div>
+                </div>
+
+                <div id="productGrid" class="product-grid"></div>
+                <p id="emptyProducts" class="empty-message hidden">
+                    No products found.
+                </p>
+            </section>
+
+
+            <!-- FARMER DASHBOARD -->
+            <section id="farmerView" class="view hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Farmer Dashboard</h2>
+                        <p class="muted">Manage your products and customer orders.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h3>Add a New Product</h3>
+
+                        <form id="productForm">
+                            <label for="productName">Product name</label>
+                            <input id="productName" type="text"
+                                   placeholder="Example: Tomatoes" required>
+
+                            <label for="productCategory">Category</label>
+                            <select id="productCategory" required>
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="Fruits">Fruits</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                            <label for="productPrice">Price per kg (₹)</label>
+                            <input id="productPrice" type="number"
+                                   min="1" step="0.01" required>
+
+                            <label for="productStock">Available quantity (kg)</label>
+                            <input id="productStock" type="number"
+                                   min="1" step="0.1" required>
+
+                            <label for="freshness">Product condition</label>
+                            <select id="freshness" required>
+                                <option value="Fresh">Fresh</option>
+                                <option value="Near Spoilage">Near Spoilage</option>
+                                <option value="Spoiling Today">Spoiling Today</option>
+                            </select>
+
+                            <button type="submit" class="primary-btn">
+                                Add Product
+                            </button>
+                        </form>
+                        <p id="productMessage" class="message"></p>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Your Listed Products</h3>
+                        <div id="farmerProducts"></div>
+                    </div>
+                </div>
+
+                <div class="panel full-panel">
+                    <h3>Customer Orders Received</h3>
+                    <p class="muted">
+                        Orders placed by consumers will appear here.
+                    </p>
+                    <div id="farmerOrders"></div>
+                </div>
+
+                <div class="panel full-panel">
+                    <h3>Food Waste Prevention Suggestions</h3>
+                    <p class="muted">
+                        Mark products as nearing spoilage to see possible
+                        value-added uses.
+                    </p>
+                    <div id="suggestions"></div>
+                </div>
+            </section>
+
+
+            <!-- ORDERS -->
+            <section id="ordersView" class="view hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="ordersHeading">My Orders</h2>
+                        <p class="muted">Track your order status here.</p>
+                    </div>
+                </div>
+                <div id="ordersList" class="panel"></div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="brand">Farm<span>Direct</span></div>
+            <p>Connecting farmers and consumers directly.</p>
+        </footer>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
